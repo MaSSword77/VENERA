@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Панель менеджера — Записи и прайс · СТУДИЯ КРАСОТЫ «ВЕНЕРА»</title>
+    <link rel="stylesheet" href="./fonts.css" />
+    <style>
+      :root {
+        --bg: #000000;
+        --surface: #0b0907;
+        --surface-elevated: #14110c;
+        --text: #ffffff;
+        --text-secondary: rgba(255, 255, 255, 0.74);
+        --muted: rgba(255, 255, 255, 0.46);
+        --border: rgba(255, 255, 255, 0.12);
+        --border-strong: rgba(255, 255, 255, 0.26);
+        --accent: #ffffff;
+        --accent-hover: #f2ede4;
+        --accent-ink: #000000;
+        --accent-soft: rgba(223, 180, 107, 0.16);
+        --amber: #dfb46b;
+        --success: #4ea870;
+        --warning: #dfb46b;
+        --danger: #e06256;
+        --radius-sm: 8px;
+        --radius-md: 14px;
+        --radius-lg: 18px;
+        --radius-pill: 999px;
+        --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-body);
+        margin: 0;
+        font-size: 14.5px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, input, select {
+        font-family: inherit;
+        color: inherit;
+      }
+      .ads-container {
+        width: 100%;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .ads-tabular {
+        font-variant-numeric: tabular-nums;
+      }
+      .ads-eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--amber);
+      }
+      .ads-h2 {
+        font-size: 26px;
+        font-weight: 300;
+        line-height: 1.15;
+      }
+      .ads-lead {
+        margin: 0;
+        color: var(--text-secondary);
+      }
+      .ads-input {
+        width: 100%;
+        padding: 11px 14px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 14px;
+        outline: none;
+      }
+      .ads-input:focus {
+        border-color: var(--accent);
+      }
+      .ads-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 9px 16px;
+        border-radius: var(--radius-pill);
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        border: 1px solid transparent;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .ads-btn-lg {
+        padding: 12px 20px;
+        font-size: 14px;
+      }
+      .ads-btn-primary {
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+      .ads-btn-primary:hover {
+        background: var(--accent-hover);
+      }
+      .ads-btn-secondary {
+        background: transparent;
+        color: var(--text);
+        border-color: var(--border-strong);
+      }
+      .ads-btn-secondary:hover {
+        border-color: var(--accent);
+      }
+      .site-header {
+        background: rgba(0, 0, 0, 0.92);
+        border-bottom: 1px solid var(--border);
+        padding: 14px 0;
+      }
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .brand-lockup {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--text);
+      }
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        border: 1px solid var(--amber);
+        color: var(--amber);
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .brand-text strong {
+        display: block;
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .brand-text small {
+        display: block;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .admin-shell {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .pin-screen {
+        flex: 1;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      .pin-card {
+        width: min(380px, 100%);
+        background-color: var(--surface-elevated);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-lg);
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .form-field label {
+        font-size: 11.5px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .form-error {
+        font-size: 12.5px;
+        color: var(--danger);
+        min-height: 16px;
+      }
+      .admin-main {
+        padding: 32px 0 64px;
+        flex: 1;
+      }
+      .admin-kpis {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 14px;
+        margin-bottom: 28px;
+      }
+      .kpi-box {
+        background-color: var(--surface-elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 18px 20px;
+      }
+      .kpi-box small {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .kpi-box strong {
+        font-size: 28px;
+        font-weight: 300;
+        line-height: 1.05;
+      }
+      .admin-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      .category-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .cat-tab {
+        padding: 8px 16px;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text-secondary);
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .cat-tab.is-active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-ink);
+        font-weight: 500;
+      }
+      .orders-list,
+      .menu-editor-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .cart-empty {
+        padding: 20px;
+        border-radius: var(--radius-md);
+        border: 1px dashed var(--border-strong);
+        color: var(--muted);
+        font-size: 13.5px;
+      }
+      .order-card {
+        background-color: var(--surface-elevated);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-md);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .order-card.status-new { border-left: 4px solid var(--amber); }
+      .order-card.status-cooking { border-left: 4px solid var(--accent); }
+      .order-card.status-done { border-left: 4px solid var(--success); opacity: 0.78; }
+      .order-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .order-id-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .order-id {
+        font-size: 20px;
+        font-weight: 400;
+      }
+      .status-pill {
+        padding: 4px 10px;
+        border-radius: var(--radius-pill);
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .status-pill.is-new { background-color: var(--accent-soft); color: var(--amber); }
+      .status-pill.is-cooking { background-color: rgba(255, 255, 255, 0.14); color: var(--accent); }
+      .status-pill.is-done { background-color: rgba(78, 168, 112, 0.16); color: var(--success); }
+      .order-meta-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 10px;
+        font-size: 13.5px;
+        color: var(--text-secondary);
+      }
+      .order-meta-grid strong { color: var(--text); }
+      .order-items-box {
+        padding: 12px 14px;
+        border-radius: var(--radius-sm);
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        font-size: 13.5px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .order-item-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .order-foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+      .order-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .menu-editor-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px 20px;
+        border-radius: var(--radius-md);
+        background-color: var(--surface-elevated);
+        border: 1px solid var(--border-strong);
+        margin-bottom: 18px;
+      }
+      .dish-edit-card {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 18px;
+        border-radius: var(--radius-md);
+        background-color: var(--surface-elevated);
+        border: 1px solid var(--border-strong);
+      }
+      @media (min-width: 768px) {
+        .dish-edit-card {
+          grid-template-columns: 180px 1fr;
+        }
+      }
+      .dish-edit-card.is-out {
+        border-color: rgba(224, 98, 86, 0.5);
+        opacity: 0.78;
+      }
+      .dish-photo-col {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .dish-thumb {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        background-color: var(--surface);
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .dish-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .upload-btn-label {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 12px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background-color: var(--surface);
+        font-size: 12.5px;
+        font-weight: 500;
+        cursor: pointer;
+        text-align: center;
+      }
+      .upload-btn-label:hover {
+        border-color: var(--accent);
+      }
+      .dish-fields-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 12px;
+      }
+      .dish-field-full {
+        grid-column: 1 / -1;
+      }
+      .dish-controls-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+      }
+      .avail-btn {
+        padding: 8px 14px;
+        border-radius: var(--radius-pill);
+        font-size: 13px;
+        font-weight: 500;
+        border: 1px solid transparent;
+        cursor: pointer;
+      }
+      .avail-btn.is-in {
+        background-color: rgba(78, 168, 112, 0.16);
+        border-color: rgba(78, 168, 112, 0.45);
+        color: var(--success);
+      }
+      .avail-btn.is-out {
+        background-color: rgba(224, 98, 86, 0.16);
+        border-color: rgba(224, 98, 86, 0.45);
+        color: var(--danger);
+      }
+      .btn-danger-ghost {
+        background: transparent;
+        border: 1px solid rgba(224, 98, 86, 0.45);
+        color: var(--danger);
+      }
+      .btn-danger-ghost:hover {
+        background-color: rgba(224, 98, 86, 0.14);
+      }
+      .tg-setup-card {
+        background-color: var(--surface-elevated);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-lg);
+        padding: 24px;
+        max-width: 680px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .tg-steps {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 13.5px;
+        color: var(--text-secondary);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .promo-status {
+        font-size: 13px;
+        min-height: 18px;
+        color: var(--text-secondary);
+      }
+      .promo-status.is-ok { color: var(--success); }
+      .promo-status.is-err { color: var(--danger); }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 24px;
+        transform: translate(-50%, 16px);
+        z-index: 700;
+        padding: 11px 20px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-size: 13px;
+        font-weight: 500;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+      }
+      .toast.is-visible {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="admin-shell">
+      <header class="site-header">
+        <div class="ads-container header-inner">
+          <div class="brand-lockup">
+            <span id="adminLogoMark" class="brand-mark">ВН</span>
+            <span class="brand-text">
+              <strong id="adminBrandName">ВЕНЕРА · МЕНЕДЖЕР</strong>
+              <small id="serverModeSub">Заявки, услуги и цены</small>
+            </span>
+          </div>
+          <div class="header-actions">
+            <a href="./index.html" class="ads-btn ads-btn-secondary">На сайт</a>
+            <button id="logoutBtn" type="button" class="ads-btn ads-btn-secondary" hidden>Выйти</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- PIN Gate -->
+      <section id="pinScreen" class="pin-screen">
+        <form id="pinForm" class="pin-card">
+          <div class="ads-eyebrow">ДОСТУП ДЛЯ МЕНЕДЖЕРА</div>
+          <h1 class="ads-h2" style="margin:0;">Панель менеджера</h1>
+          <p class="ads-lead" style="font-size:14px;">Введите PIN-код для управления заявками и прайсом студии «Венера».</p>
+          <input id="pinInput" type="password" inputmode="numeric" class="ads-input" placeholder="PIN-код" autocomplete="off" required />
+          <div id="pinError" class="form-error"></div>
+          <button type="submit" class="ads-btn ads-btn-primary ads-btn-lg">Войти</button>
+        </form>
+      </section>
+
+      <!-- Dashboard -->
+      <main id="adminMain" class="admin-main" hidden>
+        <div class="ads-container">
+          <div class="admin-kpis ads-tabular">
+            <div class="kpi-box">
+              <small>Новые заявки</small>
+              <strong id="kpiNew" style="color:var(--amber);">0</strong>
+            </div>
+            <div class="kpi-box">
+              <small>Всего заявок</small>
+              <strong id="kpiTotal">0</strong>
+            </div>
+            <div class="kpi-box">
+              <small>Сумма заявок</small>
+              <strong id="kpiRevenue">0 ₽</strong>
+            </div>
+            <div class="kpi-box">
+              <small>Синхронизация</small>
+              <strong id="kpiSyncMode" style="font-size:16px;">Проверка...</strong>
+            </div>
+          </div>
+
+          <div class="admin-tabs">
+            <div class="category-tabs">
+              <button type="button" class="cat-tab is-active" data-admin-view="orders">Заявки</button>
+              <button type="button" class="cat-tab" data-admin-view="menu">Услуги и цены</button>
+              <button type="button" class="cat-tab" data-admin-view="telegram">Telegram-бот</button>
+            </div>
+            <div id="ordersToolbarActions" class="order-actions">
+              <button id="demoOrderBtn" type="button" class="ads-btn ads-btn-secondary">+ Тестовая заявка</button>
+              <button id="refreshOrdersBtn" type="button" class="ads-btn ads-btn-secondary">Обновить</button>
+            </div>
+          </div>
+
+          <!-- Orders View -->
+          <div id="ordersView">
+            <div id="statusFilterBar" class="category-tabs" style="margin-bottom:16px;">
+              <button type="button" class="cat-tab is-active" data-status-filter="all">Все</button>
+              <button type="button" class="cat-tab" data-status-filter="new">Новые</button>
+              <button type="button" class="cat-tab" data-status-filter="cooking">Подтверждены</button>
+              <button type="button" class="cat-tab" data-status-filter="done">Завершены</button>
+            </div>
+            <div id="ordersList" class="orders-list"></div>
+          </div>
+
+          <!-- Menu Editor View -->
+          <div id="menuView" hidden>
+            <div class="menu-editor-toolbar">
+              <div>
+                <strong style="display:block; font-size:15px;">Редактор услуг и цен</strong>
+                <small style="color:var(--text-secondary);">Оставьте цену пустой или 0, чтобы на сайте отображалось «По запросу».</small>
+              </div>
+              <div class="order-actions">
+                <button id="addDishBtn" type="button" class="ads-btn ads-btn-secondary">+ Добавить услугу</button>
+                <button id="saveMenuBtn" type="button" class="ads-btn ads-btn-primary">Сохранить прайс</button>
+                <button id="resetMenuBtn" type="button" class="ads-btn ads-btn-secondary">Сбросить</button>
+              </div>
+            </div>
+            <div id="menuEditorList" class="menu-editor-list"></div>
+          </div>
+
+          <!-- Telegram Bot Setup View -->
+          <div id="telegramView" hidden>
+            <form id="tgBotForm" class="tg-setup-card">
+              <div class="ads-eyebrow">МГНОВЕННЫЕ УВЕДОМЛЕНИЯ</div>
+              <h2 class="ads-h2" style="margin:0;">Приём заявок в Telegram</h2>
+              <p style="margin:0; font-size:14px; color:var(--text-secondary);">
+                После подключения каждая заявка с сайта будет мгновенно приходить в Telegram администратора студии.
+              </p>
+              <ol class="tg-steps">
+                <li>Откройте <strong>@BotFather</strong> в Telegram → команда <code>/newbot</code> → скопируйте <strong>Bot Token</strong>.</li>
+                <li>Откройте созданного бота, нажмите <strong>Start</strong> и узнайте свой <strong>Chat ID</strong> через <strong>@userinfobot</strong>.</li>
+                <li>Вставьте оба значения ниже и нажмите «Сохранить и отправить тест».</li>
+              </ol>
+
+              <div class="form-field">
+                <label for="botTokenInput">Telegram Bot Token</label>
+                <input id="botTokenInput" type="text" class="ads-input" placeholder="123456789:AAH..." />
+              </div>
+
+              <div class="form-field">
+                <label for="botChatIdInput">Chat ID администратора</label>
+                <input id="botChatIdInput" type="text" class="ads-input" placeholder="123456789 или -100..." />
+              </div>
+
+              <div id="botSaveStatus" class="promo-status"></div>
+
+              <div class="order-actions">
+                <button type="submit" class="ads-btn ads-btn-primary">Сохранить и отправить тест</button>
+                <button id="clearBotBtn" type="button" class="ads-btn ads-btn-secondary">Отключить бота</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="./config.js"></script>
+    <script src="./admin.js"></script>
+  </body>
+</html>
